@@ -14,8 +14,6 @@ import java.util.Map;
 public class GeminiService {
 
 
-    @Value("${gemini.api.key}")
-    private String apiKey;
 
     private final WebClient.Builder webClientBuilder;
 
@@ -63,7 +61,7 @@ public class GeminiService {
 
     }*/
 
-    public String getAdvice(String question) {
+   /* public String getAdvice(String question) {
 
         String url =
                 "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key="
@@ -103,5 +101,5 @@ public class GeminiService {
 
             return e.getMessage();
         }
-    }
+    }*/
 }

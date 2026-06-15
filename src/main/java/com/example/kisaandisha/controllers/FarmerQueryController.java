@@ -6,7 +6,6 @@ import com.example.kisaandisha.dto.FarmerQueryRequest;
 import com.example.kisaandisha.dto.QueryHistoryResponse;
 import com.example.kisaandisha.enities.FarmerQueries;
 import com.example.kisaandisha.services.FarmerQueryService;
-import com.example.kisaandisha.services.GeminiService;
 import com.example.kisaandisha.services.OpenRouterService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -22,8 +21,6 @@ import java.util.Map;
 public class FarmerQueryController {
 
     private final FarmerQueryService farmerQueryService;
-
-    private final GeminiService geminiService;
 
     private final OpenRouterService openRouterService;
     private ObjectMapper objectMapper;
