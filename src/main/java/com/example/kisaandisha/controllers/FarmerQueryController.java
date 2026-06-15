@@ -3,6 +3,7 @@ package com.example.kisaandisha.controllers;
 
 import com.example.kisaandisha.dto.AiResponseDTO;
 import com.example.kisaandisha.dto.FarmerQueryRequest;
+import com.example.kisaandisha.dto.QueryHistoryResponse;
 import com.example.kisaandisha.enities.FarmerQueries;
 import com.example.kisaandisha.services.FarmerQueryService;
 import com.example.kisaandisha.services.GeminiService;
@@ -46,7 +47,7 @@ public class FarmerQueryController {
     }
 
     @GetMapping("/{userId}")
-    public List<FarmerQueries> getQueries(
+    public List<QueryHistoryResponse> getQueries(
             @PathVariable Long userId) {
 
         return farmerQueryService

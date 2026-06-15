@@ -1,6 +1,7 @@
 package com.example.kisaandisha.services;
 
 import com.example.kisaandisha.dto.FarmerQueryRequest;
+import com.example.kisaandisha.dto.QueryHistoryResponse;
 import com.example.kisaandisha.enities.FarmerQueries;
 import com.example.kisaandisha.enities.Users;
 import com.example.kisaandisha.repositories.FarmerQueriesRepo;
@@ -47,11 +48,24 @@ public class FarmerQueryService {
     }
 
 
-    public List<FarmerQueries> getUserQueries(
+    public List<QueryHistoryResponse> getUserQueries(
             Long userId) {
 
-        return farmerQueryRepository
+        List<FarmerQueries> queries = farmerQueryRepository
                 .findByUserIdOrderByCreatedAtDesc(
                         userId);
+
+        return queries.stream()
+
+                .map(q -> new QueryHistoryResponse(
+
+                        q.getId(),
+                        q.getCropName(),
+                        q.getQuestion(),
+                        q.getAiResponse(),
+                        q.getCreatedAt().toString()
+                ))
+
+                .toList();
     }
 }
