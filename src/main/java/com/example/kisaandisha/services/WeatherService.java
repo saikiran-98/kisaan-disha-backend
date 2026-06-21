@@ -1,6 +1,9 @@
 package com.example.kisaandisha.services;
 
 import com.example.kisaandisha.dto.WeatherResponse;
+import com.example.kisaandisha.enities.Users;
+import com.example.kisaandisha.repositories.UserRepo;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
@@ -8,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 
 @Service
+@RequiredArgsConstructor
 public class WeatherService {
 
 
@@ -16,6 +20,8 @@ public class WeatherService {
 
     private final RestTemplate restTemplate =
             new RestTemplate();
+
+    private final UserRepo userRepo;
 
     public WeatherResponse getWeather(String city) {
 
@@ -61,5 +67,24 @@ public class WeatherService {
                 response.get("name")
                         .toString()
         );
+    }
+
+
+
+    public WeatherResponse getWeatherByUser(Integer userId) {
+        try {
+            Users user =
+                    userRepo.findById(Long.valueOf(userId))
+                            .orElseThrow(() ->
+                                    new RuntimeException("User not found"));
+            String district = user.getDistrict();
+            if (district == null || district.isBlank()) {
+                district = "Hyderabad";
+            }
+            return getWeather(district);
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+        return null;
     }
 }
